@@ -1,1 +1,91 @@
-<h1>Hello from my laptop!</h1>
+<!DOCTYPE html>
+<!--
+  client/index.html   (owner: Person 3)
+  The structure of the chat page. style.css makes it look good, app.js makes it work,
+  protocol.js knows how to talk to the server (JSON or TEXT protocol).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CSEN 503 Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ===================== Login / register screen ===================== -->
+  <section id="loginView">
+    <form id="loginForm" autocomplete="on">
+      <h1>CSEN 503 Chat</h1>
+      <p class="hint">Real-time messaging over your local network</p>
+
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. youmna">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="at least 6 characters">
+
+      <label for="protocolSelect">Protocol</label>
+      <select id="protocolSelect">
+        <option value="json">JSON protocol</option>
+        <option value="text">TEXT protocol (custom)</option>
+      </select>
+
+      <div id="loginError" class="error" role="alert"></div>
+
+      <div class="row">
+        <button type="submit" id="loginBtn">Log in</button>
+        <button type="button" id="registerBtn" class="secondary">Create account</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============================ Chat screen ============================ -->
+  <section id="chatView" class="hidden">
+
+    <!-- Left side: who am I, who can I talk to -->
+    <aside id="sidebar">
+      <header class="side-header">
+        <div>
+          <strong id="me"></strong>
+          <div id="status" class="status offline">Offline</div>
+        </div>
+        <button id="logoutBtn" class="small secondary">Log out</button>
+      </header>
+
+      <div class="side-title">Users</div>
+      <ul id="userList" class="chat-list"></ul>
+
+      <div class="side-title">Groups</div>
+      <ul id="groupList" class="chat-list"></ul>
+
+      <form id="groupForm" class="group-form">
+        <input id="groupName" placeholder="Group name" autocapitalize="none" spellcheck="false">
+        <button type="submit" class="small">Join / create</button>
+      </form>
+
+      <footer id="rttBox" class="rtt">Round-trip time: no data yet</footer>
+    </aside>
+
+    <!-- Right side: the open conversation -->
+    <main id="chatPane">
+      <header class="chat-header">
+        <button id="backBtn" class="small secondary" aria-label="Back to chat list">&#8249;</button>
+        <strong id="chatTitle">Select a chat</strong>
+        <span id="chatSub" class="sub"></span>
+      </header>
+
+      <div id="notice" class="notice hidden"></div>
+      <div id="messages" class="messages"></div>
+
+      <form id="composer" class="composer">
+        <textarea id="messageInput" rows="2" autocomplete="off" placeholder="Type a message" aria-label="Message" disabled></textarea>
+        <button type="submit" id="sendBtn" disabled>Send</button>
+      </form>
+    </main>
+  </section>
+
+  <script src="/protocol.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
