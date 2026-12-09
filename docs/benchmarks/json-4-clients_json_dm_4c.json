@@ -1,0 +1,26 @@
+{
+  "label": "json-4-clients",
+  "protocol": "json",
+  "mode": "dm",
+  "clients": 4,
+  "messages_sent": 80,
+  "payload_chars": 100,
+  "interval_ms": 20,
+  "deliveries_expected": 80,
+  "deliveries_received": 80,
+  "lost": 0,
+  "duplicates": 0,
+  "latency_ms": {
+    "min": 33.757,
+    "mean": 750.126,
+    "median": 742.323,
+    "p95": 2110.794,
+    "max": 2164.604
+  },
+  "throughput_deliveries_per_s": 31.3,
+  "avg_frame_bytes_sent": 166.0,
+  "avg_frame_bytes_received": 211.0,
+  "server": "127.0.0.1:8765",
+  "python": "3.12.10",
+  "timestamp": "2026-12-09T19:27:43"
+}

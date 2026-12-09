@@ -1,0 +1,26 @@
+{
+  "label": "json-group-4-clients",
+  "protocol": "json",
+  "mode": "group",
+  "clients": 4,
+  "messages_sent": 80,
+  "payload_chars": 100,
+  "interval_ms": 20,
+  "deliveries_expected": 240,
+  "deliveries_received": 240,
+  "lost": 0,
+  "duplicates": 0,
+  "latency_ms": {
+    "min": 102.719,
+    "mean": 529.794,
+    "median": 517.316,
+    "p95": 913.66,
+    "max": 951.144
+  },
+  "throughput_deliveries_per_s": 180.9,
+  "avg_frame_bytes_sent": 173.0,
+  "avg_frame_bytes_received": 218.0,
+  "server": "127.0.0.1:8765",
+  "python": "3.12.10",
+  "timestamp": "2026-12-09T19:29:06"
+}

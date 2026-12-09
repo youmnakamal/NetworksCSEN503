@@ -1,0 +1,26 @@
+{
+  "label": "text-2-clients",
+  "protocol": "text",
+  "mode": "dm",
+  "clients": 2,
+  "messages_sent": 40,
+  "payload_chars": 100,
+  "interval_ms": 20,
+  "deliveries_expected": 40,
+  "deliveries_received": 40,
+  "lost": 0,
+  "duplicates": 0,
+  "latency_ms": {
+    "min": 25.317,
+    "mean": 164.262,
+    "median": 170.068,
+    "p95": 272.34,
+    "max": 289.34
+  },
+  "throughput_deliveries_per_s": 60.5,
+  "avg_frame_bytes_sent": 132.0,
+  "avg_frame_bytes_received": 158.7,
+  "server": "127.0.0.1:8765",
+  "python": "3.12.10",
+  "timestamp": "2026-12-09T19:27:00"
+}
