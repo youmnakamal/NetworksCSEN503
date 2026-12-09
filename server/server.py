@@ -352,30 +352,23 @@ def get_stats():
 
 
 def stats_page():
-    return """<!DOCTYPE html>
-<html><head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>Server stats</title></head>
-<body style='font-family:sans-serif'>
-<h2>Server stats (live)</h2>
-<table id='t' border='1' cellpadding='6' style='border-collapse:collapse'></table>
-<script>
-async function refresh() {
-  try {
-    const r = await fetch('/stats.json', {cache: 'no-store'});
-    const d = await r.json();
-    const t = document.getElementById('t');
-    t.textContent = '';
-    for (const [k, v] of Object.entries(d)) {
-      const tr = t.insertRow();
-      tr.insertCell().textContent = k;
-      tr.insertCell().textContent = v;
-    }
-  } catch (e) {}
-}
-refresh();
-setInterval(refresh, 1000);
-</script></body></html>"""
+    rows = "".join(f"<tr><td>{html.escape(str(k))}</td><td>{html.escape(str(v))}</td></tr>"
+                   for k, v in get_stats().items())
+    return ("<!DOCTYPE html><html><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            "<title>Server stats</title></head><body style='font-family:sans-serif'>"
+            "<h2>Server stats (live)</h2>"
+            f"<table id='t' border='1' cellpadding='6' style='border-collapse:collapse'>{rows}</table>"
+            "<script>"
+            "async function refresh(){try{"
+            "const r=await fetch('/stats.json',{cache:'no-store'});"
+            "const d=await r.json();"
+            "const t=document.getElementById('t');t.textContent='';"
+            "for(const [k,v] of Object.entries(d)){"
+            "const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=v;}"
+            "}catch(e){}}"
+            "setInterval(refresh,1000);"
+            "</script></body></html>")
 
 
 # ---------------------------------------------------------------------------
@@ -438,7 +431,7 @@ def get_local_ip():
 async def main():
     global db
     db = Database(DB_PATH)
-        async with serve(handler, HOST, PORT, process_request=process_request,
+    async with serve(handler, HOST, PORT, process_request=process_request,
                      ping_interval=5, ping_timeout=5):
         ip = get_local_ip()
         print(f"Chat server running (database: {DB_PATH})")
