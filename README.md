@@ -43,7 +43,7 @@ Connect all phones and the server laptop to the same trusted Wi-Fi or hotspot. O
 - Both protocols use a common server dictionary representation. Endpoints `/json` and `/text` select the codec. See [protocol specification](docs/protocol.md) for all message types and fields.
 - Persistent storage: salted PBKDF2 password hashes, hashed tokens, SQLite storage before acknowledgement, unique sender/client message IDs, pending outbox and cursor-based replay.
 - Group chat: membership-based routing and separate chat logs, including replay of missed messages according to membership and cursor rules.
-- Limitations: no TLS, one active connection per username, and group history follows membership and cursor rules. Verify live statistics without page reload and disconnect detection timing on the final server revision.
+- Limitations: no TLS, one active connection per username, and group history follows membership and cursor rules.
 
 ## Validation
 
@@ -52,6 +52,8 @@ python -m unittest discover -s tests -v
 ```
 
 The integrated laptop run passed 46/46 Python tests in 2.288 s. Three independent JavaScript protocol checks passed. The team reported completing four-phone functionality testing.
+
+On the updated server, the final manual check confirmed that live statistics updated automatically without a page reload, the active connection count decreased approximately 10 seconds after the phone entered airplane mode, and the phone reconnected automatically and resumed messaging. The automated suite also passed again (46/46 tests in 2.086 s).
 
 ## Performance evaluation
 
